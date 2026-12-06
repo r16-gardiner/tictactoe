@@ -57,6 +57,21 @@ fn place_piece(board: &mut [Option<PlayerState>; 9], player: PlayerState, positi
 
 }
 
+fn next_player(player: PlayerState) -> PlayerState {
+    match player {
+        PlayerState::X => PlayerState::O,
+        PlayerState::O => PlayerState::X,
+    }
+}
+
+fn player_turn(
+    board: &mut [Option<PlayerState>; 9], 
+    player: PlayerState, 
+    position: usize
+) -> Result<PlayerState, PlacePieceError> {
+    place_piece(board, player, position)?;
+    Ok(next_player(player))
+}
 
 #[cfg(test)]
 mod tests {
