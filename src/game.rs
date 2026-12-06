@@ -1,7 +1,7 @@
 use crate::PlayerState;
 
 #[derive(PartialEq, Debug)]
-enum PlacePieceError {
+pub enum PlacePieceError {
     OutOfBounds,
     Occupied
 }
@@ -27,7 +27,7 @@ fn next_player(player: PlayerState) -> PlayerState {
     }
 }
 
-fn player_turn(
+pub fn player_turn(
     board: &mut [Option<PlayerState>; 9], 
     player: PlayerState, 
     position: usize

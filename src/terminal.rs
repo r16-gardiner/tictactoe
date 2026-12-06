@@ -27,7 +27,7 @@ fn transform_cell(cell: &Option<PlayerState>) -> char {
 }
 
 #[derive(Debug)]
-enum InputError {
+pub enum InputError {
     InvalidNumber,
     InvalidInput,
 }
