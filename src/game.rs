@@ -37,6 +37,27 @@ pub fn player_turn(
 }
 
 
+fn has_won(
+    board: &[Option<PlayerState>; 9], 
+    player: PlayerState, 
+    position: usize
+) -> bool {
+
+    let n = 3;
+    let r = position / n;
+    let c = position % n;
+
+
+    let col = (0..n).all(|i| board[n * i + c] == Some(player));
+
+    let row = (0..n).all(|i| board[n * r + i] == Some(player));
+
+    let diag = r == c && (0..n).all(|i| board[n * i + i] == Some(player));
+    let anti_diag = c == n - r - 1 && (0..n).all(|i| board[n * i + (n - 1 - i)] == Some(player));
+
+    col || row || diag || anti_diag
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
