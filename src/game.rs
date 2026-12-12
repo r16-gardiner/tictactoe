@@ -229,7 +229,7 @@ mod tests {
             O, O, X,
             E, X, O,
         ];
-        let old_board: [Option<PlayerState>; 9] = board.clone();
+        let old_board: [Option<PlayerState>; 9] = board;
         let player: PlayerState = PlayerState::X;
         let res: Result<TurnResult, PlacePieceError> = player_turn(&mut board, player, 10);
 
