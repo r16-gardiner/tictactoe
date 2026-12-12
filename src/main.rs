@@ -1,18 +1,16 @@
 mod game;
 mod terminal;
-use std::io;
-use terminal::{ParseInputError, InputError};
 use game::{PlacePieceError, TurnResult, player_turn};
-
+use std::io;
+use terminal::{InputError, ParseInputError};
 
 #[derive(Copy, Clone, PartialEq, Debug)]
 pub enum PlayerState {
     X,
-    O
+    O,
 }
 
-fn main() -> Result<(), io::Error>{
-
+fn main() -> Result<(), io::Error> {
     let mut board: [Option<PlayerState>; 9] = [None; 9];
 
     let mut current_player = PlayerState::X;
@@ -33,11 +31,10 @@ fn main() -> Result<(), io::Error>{
             Err(ParseInputError::EndOfInput) => break,
             Err(ParseInputError::Io(error)) => return Err(error),
         };
-        let result: Result<TurnResult, PlacePieceError> = player_turn(&mut board, current_player, position);
+        let result: Result<TurnResult, PlacePieceError> =
+            player_turn(&mut board, current_player, position);
         match result {
-            Ok(TurnResult::Continue(player)) => {
-                current_player = player
-            }
+            Ok(TurnResult::Continue(player)) => current_player = player,
             Ok(TurnResult::Win(_)) => {
                 terminal::print_board(&board);
                 println!("You Won!");
@@ -57,9 +54,6 @@ fn main() -> Result<(), io::Error>{
                 continue;
             }
         };
-
     }
     Ok(())
 }
-
-

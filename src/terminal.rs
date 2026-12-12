@@ -19,7 +19,7 @@ pub fn print_board(board: &[Option<PlayerState>; 9]) {
 }
 
 fn transform_cell(cell: &Option<PlayerState>, position: usize) -> char {
-    match cell{
+    match cell {
         None => char::from_digit(position as u32, 10).unwrap(),
         Some(PlayerState::X) => 'X',
         Some(PlayerState::O) => 'O',
@@ -32,11 +32,10 @@ pub enum InputError {
     InvalidInput,
 }
 
-
 pub enum ParseInputError {
     Io(io::Error),
     Value(InputError),
-    EndOfInput
+    EndOfInput,
 }
 
 fn parse_input(input: &str) -> Result<usize, InputError> {
@@ -53,10 +52,11 @@ fn parse_input(input: &str) -> Result<usize, InputError> {
         })
 }
 
-
 pub fn get_user_input() -> Result<usize, ParseInputError> {
     let mut input = String::new();
-    let bytes_read = io::stdin().read_line(&mut input).map_err(ParseInputError::Io)?;
+    let bytes_read = io::stdin()
+        .read_line(&mut input)
+        .map_err(ParseInputError::Io)?;
     if bytes_read == 0 {
         return Err(ParseInputError::EndOfInput);
     }
